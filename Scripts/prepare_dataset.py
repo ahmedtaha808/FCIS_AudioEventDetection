@@ -2,13 +2,9 @@ import csv
 import shutil
 from pathlib import Path
 
-# Change this path to where you extracted ESC-50
 ESC50_ROOT = Path(r"D:\FCIS\Now\DSP\datasets\ESC-50-master")
-
-# Output inside your AudioEventDetection project folder
 OUT_ROOT = Path(r"D:\FCIS\Now\DSP\datasets\dataset")
 
-# Maps ESC-50 category names -> (TargetFolderName, FilePrefix)
 CATEGORY_MAP = {
     "glass_breaking": ("GlassBreaking", "glass"),
     "door_knock": ("DoorKnicking", "knock"),
@@ -20,12 +16,10 @@ CATEGORY_MAP = {
 
 csv_path = ESC50_ROOT / "meta" / "esc50.csv"
 audio_dir = ESC50_ROOT / "audio"
-
-# Track counters separately per split and folder so filenames stay clean
 counters = {}
 
-with open(csv_path, mode="r", encoding="utf-8") as f:
-    reader = csv.DictReader(f)
+with open(csv_path, mode="r", encoding="utf-8") as file_handle:
+    reader = csv.DictReader(file_handle)
     for row in reader:
         category = row["category"]
         if category not in CATEGORY_MAP:
