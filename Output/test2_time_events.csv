@@ -1,0 +1,3 @@
+id,start_s,end_s,duration_s,peak_time_s,peak_db,mean_rms,mean_zcr,kurtosis,crest_factor
+1,0.125,3.325,3.2,2.9,-18.9,0.0189,0.1828,175.68,25.63
+2,6.8,7.85,1.05,6.85,-9.7,0.1152,0.125,7.3,7.22
